@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f04d81dd2eb89d1d1e7eecd9b4a7799b {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>4</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>25/04/2026</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>26/04/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Wixárika</span>
+                <span style="font-weight: bold;">3</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayas</span>
+                <span style="font-weight: bold;">3</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mam</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Tsotsil</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Otomí</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Náhuatl</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 25/04/2026 a 26/04/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        10
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_f04d81dd2eb89d1d1e7eecd9b4a7799b" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f04d81dd2eb89d1d1e7eecd9b4a7799b = L.map(
+                "map_f04d81dd2eb89d1d1e7eecd9b4a7799b",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6b5ce31293f70fa901ef0866d48260cc = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6b5ce31293f70fa901ef0866d48260cc.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_70781a83ce8d6271a8a436faed4889db = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_70781a83ce8d6271a8a436faed4889db.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_0a26410a42fd1c8e7d9e079dcace048a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_0a26410a42fd1c8e7d9e079dcace048a.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_a78997ecb5dcfdb0db4ba2e75ab7b5d8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_a78997ecb5dcfdb0db4ba2e75ab7b5d8.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_7798fe84e4ed2df6846b32a3bdbe539a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_7798fe84e4ed2df6846b32a3bdbe539a.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_4bc6014205397e34dc64b26c3e569c76 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_66ae254ef94afbfbb5eb089d14aef6a8 = L.circleMarker(
+                [15.4468825, -92.9153762],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4bc6014205397e34dc64b26c3e569c76);
+        
+    
+        var popup_e2e6c51334f2fb6429e2cac431acaa71 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_86e7c82185095f2266fc6600f8789320 = $(`<div id="html_86e7c82185095f2266fc6600f8789320" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidad Maya Mam pierde representatividad tras cierre de oficinas indígenas</strong><br>                 <small><strong>📌Lugar:</strong> Mapastepec, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Mam</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Representantes de la comunidad indígena Maya Mam denunciaron a alcaldes del Soconusco por sepultar la identidad                 </p>                 <a href='https://oem.com.mx/diariodelsur/local/comunidad-maya-mam-pierde-representatividad-tras-cierre-de-oficinas-indigenas-29653492' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_e2e6c51334f2fb6429e2cac431acaa71.setContent(html_86e7c82185095f2266fc6600f8789320);
+            
+        
+
+        circle_marker_66ae254ef94afbfbb5eb089d14aef6a8.bindPopup(popup_e2e6c51334f2fb6429e2cac431acaa71)
+        ;
+
+        
+    
+    
+            circle_marker_66ae254ef94afbfbb5eb089d14aef6a8.bindTooltip(
+                `<div>
+                     Mam - Comunidad Maya Mam pierde representatividad tras cierre de oficinas indígenas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_215b9f25cb3d746b47287a1589a9bbd8 = L.circleMarker(
+                [20.336633, -98.2100553],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4bc6014205397e34dc64b26c3e569c76);
+        
+    
+        var popup_8f3acf92313cd2484e49325ad62710af = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1721c095816efb162955a3cbff40a7e0 = $(`<div id="html_1721c095816efb162955a3cbff40a7e0" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Piden reconstruir caminos en la Sierra Otomí-Tepehua</strong><br>                 <small><strong>📌Lugar:</strong> Tenango de Doria, Hidalgo</small><br>                 <small><strong>👥Pueblo:</strong> Otomí</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Pobladores de diversas regiones de la zona Otomí-Tepehua                 </p>                 <a href='https://elporvenir.mx/amp/nacional/piden-reconstruir-caminos-en-la-sierra-otomi-tepehua/977674' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_8f3acf92313cd2484e49325ad62710af.setContent(html_1721c095816efb162955a3cbff40a7e0);
+            
+        
+
+        circle_marker_215b9f25cb3d746b47287a1589a9bbd8.bindPopup(popup_8f3acf92313cd2484e49325ad62710af)
+        ;
+
+        
+    
+    
+            circle_marker_215b9f25cb3d746b47287a1589a9bbd8.bindTooltip(
+                `<div>
+                     Otomí - Piden reconstruir caminos en la Sierra Otomí-Tepehua
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33d8ea9c319c0457711420fc3c96305a = L.circleMarker(
+                [20.7412144, -88.4437373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4bc6014205397e34dc64b26c3e569c76);
+        
+    
+        var popup_74e37f36dc56c4fc880441c0dfbf7adf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3c036f1c59fa6d750f40f81d07cadf21 = $(`<div id="html_3c036f1c59fa6d750f40f81d07cadf21" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidad Maya de Pisté reitera rechazo al Catvi de Chichén Itzá</strong><br>                 <small><strong>📌Lugar:</strong> Tinum, Yucatán</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     A través de una declaración difundida en redes sociales, la Comunidad Maya de Pisté                 </p>                 <a href='https://www.lajornadamaya.mx/yucatan/262049/comunidad-maya-de-piste-reitera-rechazo-al-catvi-de-chichen-itza-yucatan' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_74e37f36dc56c4fc880441c0dfbf7adf.setContent(html_3c036f1c59fa6d750f40f81d07cadf21);
+            
+        
+
+        circle_marker_33d8ea9c319c0457711420fc3c96305a.bindPopup(popup_74e37f36dc56c4fc880441c0dfbf7adf)
+        ;
+
+        
+    
+    
+            circle_marker_33d8ea9c319c0457711420fc3c96305a.bindTooltip(
+                `<div>
+                     Mayas - Comunidad Maya de Pisté reitera rechazo al Catvi de Chichén Itzá
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4bc6014205397e34dc64b26c3e569c76.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_e1d358b57b8cdf0a87ad7032f75e6910 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_5fafcfb237cd1658ed7def908413d946 = L.circleMarker(
+                [23.0916177, -102.9333954],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1d358b57b8cdf0a87ad7032f75e6910);
+        
+    
+        var popup_f343c8686d5b76306088de0a99b62647 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a8d75ba566c819671ff5dd112ae0defb = $(`<div id="html_a8d75ba566c819671ff5dd112ae0defb" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pueblo Wixárika denuncia profanación de sitio sagrado en Cerro del Padre en Zacatecas</strong><br>                 <small><strong>📌Lugar:</strong> Zacatecas, Zacatecas</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Representantes de la organización Haiku Yuawi denunciaron el vandalismo sufrido en un xiriki sagrado ubicado en la zona ...                 </p>                 <a href='https://www.facebook.com/share/p/1CRvjVmZ66/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_f343c8686d5b76306088de0a99b62647.setContent(html_a8d75ba566c819671ff5dd112ae0defb);
+            
+        
+
+        circle_marker_5fafcfb237cd1658ed7def908413d946.bindPopup(popup_f343c8686d5b76306088de0a99b62647)
+        ;
+
+        
+    
+    
+            circle_marker_5fafcfb237cd1658ed7def908413d946.bindTooltip(
+                `<div>
+                     Wixárika - Pueblo Wixárika denuncia profanación de sitio sagrado en Cerro del Padre en Zacatecas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80f581c983d7b1ab81582b3147e6db83 = L.circleMarker(
+                [21.5023785, -104.880287],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1d358b57b8cdf0a87ad7032f75e6910);
+        
+    
+        var popup_6f13daac0d173477fb695ab6cb51867a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a723b2e06840f894ff5b52a05704c7ba = $(`<div id="html_a723b2e06840f894ff5b52a05704c7ba" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comunidades exigen frenar impacto minero en manantiales de Nayarit</strong><br>                 <small><strong>📌Lugar:</strong> manantiales de, Nayarit</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Marcharon este sábado en Tepic para exigir la protección de los ojos de agua de la región                 </p>                 <a href='https://www.meganoticias.mx/cdmx/noticia/comunidades-exigen-frenar-impacto-minero-en-manantiales-de-nayarit/729594' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6f13daac0d173477fb695ab6cb51867a.setContent(html_a723b2e06840f894ff5b52a05704c7ba);
+            
+        
+
+        circle_marker_80f581c983d7b1ab81582b3147e6db83.bindPopup(popup_6f13daac0d173477fb695ab6cb51867a)
+        ;
+
+        
+    
+    
+            circle_marker_80f581c983d7b1ab81582b3147e6db83.bindTooltip(
+                `<div>
+                     Wixárika - Comunidades exigen frenar impacto minero en manantiales de Nayarit
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7006905d63253c6b46cc864fdd671a53 = L.circleMarker(
+                [20.5813925, -87.1190365],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1d358b57b8cdf0a87ad7032f75e6910);
+        
+    
+        var popup_afe3d64bcfab3501b8bef6e06456f0a0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d3e28f75888861403ea571bd6d5dcea7 = $(`<div id="html_d3e28f75888861403ea571bd6d5dcea7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mayas impugnan la decisión de un juez contra Grupo Xcaret</strong><br>                 <small><strong>📌Lugar:</strong> Xcaret, Quintana Roo</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Miembros de las comunidades mayas de los centros ceremoniales, impugnaron la sentencia que perdió Xcaret                 </p>                 <a href='https://sipse.com/novedades/mayas-impugnan-la-decision-de-un-juez-contra-grupo-xcaret-508220.html#google_vignette' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_afe3d64bcfab3501b8bef6e06456f0a0.setContent(html_d3e28f75888861403ea571bd6d5dcea7);
+            
+        
+
+        circle_marker_7006905d63253c6b46cc864fdd671a53.bindPopup(popup_afe3d64bcfab3501b8bef6e06456f0a0)
+        ;
+
+        
+    
+    
+            circle_marker_7006905d63253c6b46cc864fdd671a53.bindTooltip(
+                `<div>
+                     Mayas - Mayas impugnan la decisión de un juez contra Grupo Xcaret
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ba4a5bb2ba938d3574352547eafd8cf = L.circleMarker(
+                [19.5392663, -89.6207172],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_e1d358b57b8cdf0a87ad7032f75e6910);
+        
+    
+        var popup_bd746f9029c606aea0569cce6920e826 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bd63a03b633a7826fee2f94b8f3d5f42 = $(`<div id="html_bd63a03b633a7826fee2f94b8f3d5f42" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Mayas piden que Suprema Corte sentencie sobre agua contaminada por plaguicidas en Hopelchén</strong><br>                 <small><strong>📌Lugar:</strong> Hopelchén, Campeche</small><br>                 <small><strong>👥Pueblo:</strong> Mayas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Los ministros de la Suprema Corte de Justicia de la Nación (SCJN)                 </p>                 <a href='https://insurgenciamagisterial.com/mayas-piden-que-suprema-corte-sentencie-sobre-agua-contaminada-por-plaguicidas-en-hopelchen/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_bd746f9029c606aea0569cce6920e826.setContent(html_bd63a03b633a7826fee2f94b8f3d5f42);
+            
+        
+
+        circle_marker_7ba4a5bb2ba938d3574352547eafd8cf.bindPopup(popup_bd746f9029c606aea0569cce6920e826)
+        ;
+
+        
+    
+    
+            circle_marker_7ba4a5bb2ba938d3574352547eafd8cf.bindTooltip(
+                `<div>
+                     Mayas - Mayas piden que Suprema Corte sentencie sobre agua contaminada por plaguicidas en Hopelchén
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e1d358b57b8cdf0a87ad7032f75e6910.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_a1b1bfca669f0204f9291dc9470ae950 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_a1b1bfca669f0204f9291dc9470ae950.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_b6b9b994a9d9c905f8a74aaec8b3b3be = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b247f84a1a42efc9fab07a3e0a6e0c96 = L.circleMarker(
+                [16.3089843, -92.6379347],
+                {"bubblingMouseEvents": true, "color": "#f78fb3", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f78fb3", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_b6b9b994a9d9c905f8a74aaec8b3b3be);
+        
+    
+        var popup_2ac5d9b564b15b2455a4293b2d38eddb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2767ad2d66bb9b8aee8ae80b3c5fe51a = $(`<div id="html_2767ad2d66bb9b8aee8ae80b3c5fe51a" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Comuneros levantan bloque en Carranza</strong><br>                 <small><strong>📌Lugar:</strong> Venustiano Carranza, Chiapas</small><br>                 <small><strong>👥Pueblo:</strong> Tsotsil</small><br>                 <small><strong>🌍Tipo:</strong> Agrario</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     La tarde de este sábado se levantó el bloqueo carretero que mantenían integrantes del OCEZ                 </p>                 <a href='https://diariodechiapas.com/region/comuneros-levantan-bloque-en-carranza/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_2ac5d9b564b15b2455a4293b2d38eddb.setContent(html_2767ad2d66bb9b8aee8ae80b3c5fe51a);
+            
+        
+
+        circle_marker_b247f84a1a42efc9fab07a3e0a6e0c96.bindPopup(popup_2ac5d9b564b15b2455a4293b2d38eddb)
+        ;
+
+        
+    
+    
+            circle_marker_b247f84a1a42efc9fab07a3e0a6e0c96.bindTooltip(
+                `<div>
+                     Tsotsil - Comuneros levantan bloque en Carranza
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_b6b9b994a9d9c905f8a74aaec8b3b3be.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var feature_group_7652c59b4fe615e2a4c4af293d1387a3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_ca7714e5f1cbe931e20d047c54047770 = L.circleMarker(
+                [20.7068341, -103.3406286],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7652c59b4fe615e2a4c4af293d1387a3);
+        
+    
+        var popup_77938f9350b5d48a118b6d6769429f60 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9e4b455202f59da42a6a7a582e35f9e3 = $(`<div id="html_9e4b455202f59da42a6a7a582e35f9e3" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Habrá documentación visual de asambleas para la consulta en Bolaños, Jalisco</strong><br>                 <small><strong>📌Lugar:</strong> Bolaños, Guadalajara</small><br>                 <small><strong>👥Pueblo:</strong> Wixárika</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 25/04/2026</small><br>                 <p style="font-size:11px;">                     La Sala Superior del Tribunal Electoral del Poder Judicial de la Federación                 </p>                 <a href='https://www.msn.com/es-mx/noticias/mexico/habr%C3%A1-documentaci%C3%B3n-visual-de-asambleas-para-la-consulta-en-bola%C3%B1os-jalisco/ar-AA21IYuj?ocid=Peregrine' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_77938f9350b5d48a118b6d6769429f60.setContent(html_9e4b455202f59da42a6a7a582e35f9e3);
+            
+        
+
+        circle_marker_ca7714e5f1cbe931e20d047c54047770.bindPopup(popup_77938f9350b5d48a118b6d6769429f60)
+        ;
+
+        
+    
+    
+            circle_marker_ca7714e5f1cbe931e20d047c54047770.bindTooltip(
+                `<div>
+                     Wixárika - Habrá documentación visual de asambleas para la consulta en Bolaños, Jalisco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_755f36937dda424d4bb4fb2527d5d387 = L.circleMarker(
+                [19.24, -98.333056],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7652c59b4fe615e2a4c4af293d1387a3);
+        
+    
+        var popup_35aaffb5f5b58baaabfdefeb1a70e328 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_41054da22336f184057db127d6b90814 = $(`<div id="html_41054da22336f184057db127d6b90814" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pueblos originarios enfrentan presiones “que pretenden inducir al etnocidio”</strong><br>                 <small><strong>📌Lugar:</strong> San Miguel del Milagro, Natívitas, Tlaxcala</small><br>                 <small><strong>👥Pueblo:</strong> Náhuatl</small><br>                 <small><strong>🌍Tipo:</strong> Electoral</small><br>                 <small><strong>📅Fecha:</strong> 26/04/2026</small><br>                 <p style="font-size:11px;">                     Al denunciar que los pueblos originarios enfrentan presiones “que pretenden inducir al etnocidio”                 </p>                 <a href='https://www.lajornadadeoriente.com.mx/tlaxcala/pueblos-originarios-enfrentan-presiones-que-pretenden-inducir-al-etnocidio-denuncian-impugnan-fallo-del-tet-contra-eleccion-de-san-miguel-del-milagro-ante-tepjf/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_35aaffb5f5b58baaabfdefeb1a70e328.setContent(html_41054da22336f184057db127d6b90814);
+            
+        
+
+        circle_marker_755f36937dda424d4bb4fb2527d5d387.bindPopup(popup_35aaffb5f5b58baaabfdefeb1a70e328)
+        ;
+
+        
+    
+    
+            circle_marker_755f36937dda424d4bb4fb2527d5d387.bindTooltip(
+                `<div>
+                     Náhuatl - Pueblos originarios enfrentan presiones “que pretenden inducir al etnocidio”
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_7652c59b4fe615e2a4c4af293d1387a3.addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+        
+    
+            var layer_control_fc36ef95716da83231fcd9831fecf8da_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_6b5ce31293f70fa901ef0866d48260cc,
+                },
+                overlays :  {
+                    "Pol\u00edtico" : feature_group_70781a83ce8d6271a8a436faed4889db,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_0a26410a42fd1c8e7d9e079dcace048a,
+                    "Crimen organizado" : feature_group_a78997ecb5dcfdb0db4ba2e75ab7b5d8,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_7798fe84e4ed2df6846b32a3bdbe539a,
+                    "Social" : feature_group_4bc6014205397e34dc64b26c3e569c76,
+                    "Medioambiental" : feature_group_e1d358b57b8cdf0a87ad7032f75e6910,
+                    "Religioso" : feature_group_a1b1bfca669f0204f9291dc9470ae950,
+                    "Agrario" : feature_group_b6b9b994a9d9c905f8a74aaec8b3b3be,
+                    "Electoral" : feature_group_7652c59b4fe615e2a4c4af293d1387a3,
+                },
+            };
+            let layer_control_fc36ef95716da83231fcd9831fecf8da = L.control.layers(
+                layer_control_fc36ef95716da83231fcd9831fecf8da_layers.base_layers,
+                layer_control_fc36ef95716da83231fcd9831fecf8da_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_f04d81dd2eb89d1d1e7eecd9b4a7799b);
+
+        
+    
+            map_f04d81dd2eb89d1d1e7eecd9b4a7799b.fitBounds(
+                [[20.7068341, -103.3406286], [15.4468825, -92.9153762], [16.3089843, -92.6379347], [20.336633, -98.2100553], [19.24, -98.333056], [23.0916177, -102.9333954], [21.5023785, -104.880287], [20.7412144, -88.4437373], [20.5813925, -87.1190365], [19.5392663, -89.6207172]],
+                {}
+            );
+        
+</script>
+</html>
